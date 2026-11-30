@@ -1,6 +1,6 @@
 # Paige 18 Productions — Website (Concept 01 · Light)
 
-Live preview: https://ssaksoo984-creator.github.io/Paige18_light/
+Live site: https://www.paige18productions.ca (GitHub Pages, custom domain set by the `CNAME` file; DNS at Web Hosting Canada)
 
 Static site for Paige 18 Productions, a boutique film, web series, live theatre and children's book company in Vancouver, B.C.
 No build step — open `index.html` or serve the folder (`python3 -m http.server`).
