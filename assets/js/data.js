@@ -9,9 +9,9 @@ window.PAIGE_WORKS = [
   {
     id: "the-officiant",
     title: "The Officiant",
-    type: "short",
+    type: "series",
     year: "",
-    runtime: "Film",
+    runtime: "Web Series",
     tone: "blue",
     logline: "Marrying everyone, dating no one. Ryan makes a living celebrating happily-ever-afters, but his own love life is anything but picture-perfect.",
     synopsis: "A hopeless romantic with a wandering eye, a sharp tongue and a talent for disastrous dates, Ryan is determined to find Mr. Right. But between officiating weddings, dodging awkward encounters and falling for all the wrong men, finding love might just be his toughest job yet.",
@@ -74,26 +74,43 @@ window.PAIGE_WORKS = [
     preview: "", trailer: ""
   },
   {
-    id: "morrow",
-    title: "Morrow",
-    type: "short",
+    id: "footprints",
+    title: "Footprints",
+    type: "feature",
     year: "",
-    runtime: "Short Film",
-    tone: "stone",
-    logline: "A young woman unexpectedly gets pregnant and realizes motherhood isn't what she was expecting.",
-    synopsis: "A story about parenthood. Nominated at the Leo Awards 2025.",
-    credits: {
-      "Presented by": "Langara College Film Arts",
-      "Directed by": "Jigo Racaza",
-      "Written by": "Rhonda Dent",
-      "Produced by": "Jessie Howard, Rhonda Dent, Jigo Racaza",
-      "Starring": "Halle Moger, Varshil Aljmera, Elliot Roberts",
-      "Awards": "Nominee — Leo Awards 2025"
-    },
-    status: "Leo nominee",
-    poster: "assets/img/works/morrow.jpg",
+    runtime: "Feature Film",
+    tone: "ash",
+    logline: "A feature-length Sasquatch adventure mystery set in the Pacific Northwest.",
+    synopsis: "Rhonda Dent's feature-length Sasquatch adventure mystery, set among the forests of the Pacific Northwest. Currently in development.",
+    credits: { "Format": "Feature Film", "Genre": "Adventure · Mystery", "Setting": "Pacific Northwest", "Status": "In development" },
+    status: "In development",
+    poster: "assets/img/works/footprints.jpg",
     preview: "", trailer: ""
   }
 ];
 
-window.PAIGE_TYPES = { short: "Short Film", feature: "Feature Film" };
+window.PAIGE_TYPES = { short: "Short Film", feature: "Feature Film", series: "Web Series", theatre: "Live Theatre", book: "Children's Book" };
+
+/* Category pages (category.html?c=<key>) — which work types each one lists */
+window.PAIGE_CATEGORIES = {
+  "film": {
+    title: "Film",
+    types: ["short", "feature"],
+    intro: "Short and feature films, from award-winning shorts to features in development."
+  },
+  "web-series": {
+    title: "Web Series",
+    types: ["series"],
+    intro: "Character-driven series made for the screens people actually watch on."
+  },
+  "live-theatre": {
+    title: "Live Theatre",
+    types: ["theatre"],
+    intro: "Original work for the stage, made for a room full of people."
+  },
+  "childrens-books": {
+    title: "Children's Books",
+    types: ["book"],
+    intro: "Stories for young readers, written by Rhonda Dent."
+  }
+};

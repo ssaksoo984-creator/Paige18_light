@@ -82,11 +82,32 @@
     yt.appendChild(iframe);
   }
 
-  /* ---------- Works grid (home) ---------- */
+  /* ---------- Category page (category.html?c=film) ---------- */
+
+  var gridWorks = works;
+  var catPage = $("#category-page");
+  if (catPage) {
+    var CATS = window.PAIGE_CATEGORIES || {};
+    var key = new URLSearchParams(location.search).get("c");
+    if (!CATS[key]) key = Object.keys(CATS)[0];
+    var cat = CATS[key];
+    gridWorks = works.filter(function (w) { return cat.types.indexOf(w.type) !== -1; });
+    document.title = cat.title + " — Paige 18 Productions";
+    $("#category-title").textContent = cat.title;
+    $("#category-crumb").textContent = cat.title;
+    $("#category-intro").textContent = cat.intro;
+    $$("[data-cat]").forEach(function (a) {
+      if (a.getAttribute("data-cat") === key) a.setAttribute("aria-current", "page");
+    });
+    var empty = $("#category-empty");
+    if (empty) empty.hidden = gridWorks.length > 0;
+  }
+
+  /* ---------- Works grid (home + category pages) ---------- */
 
   var grid = $("#works-grid");
   if (grid) {
-    grid.innerHTML = works.map(function (w, i) {
+    grid.innerHTML = gridWorks.map(function (w, i) {
       var hoverMedia = w.preview
         ? '<video src="' + escapeHtml(w.preview) + '" muted loop playsinline preload="none"></video>'
         : "";
@@ -122,7 +143,7 @@
     var filters = $$(".filter");
     filters.forEach(function (btn) {
       var f = btn.getAttribute("data-filter");
-      var count = f === "all" ? works.length : works.filter(function (w) { return w.type === f; }).length;
+      var count = f === "all" ? gridWorks.length : gridWorks.filter(function (w) { return w.type === f; }).length;
       var c = $(".count", btn);
       if (c) c.textContent = String(count).padStart(2, "0");
 
@@ -158,7 +179,7 @@
     window.addEventListener("resize", fixGridBorders);
 
     var total = $("#works-total");
-    if (total) total.textContent = String(works.length).padStart(2, "0");
+    if (total) total.textContent = String(gridWorks.length).padStart(2, "0");
   }
 
   /* ---------- Work detail page ---------- */
