@@ -1750,3 +1750,31 @@ h1, h2, h3,
 .page-hero--compact + .section .section__head,
 .page-hero--compact + .section .works__head { padding-top: clamp(24px, 3vw, 40px); }
 .page-hero--compact + .contact { margin-top: clamp(24px, 3vw, 40px); border-top: 1px solid var(--line); }
+
+/* ---------- Red header bar: white logo and white menu button ---------- */
+
+.site-header.is-solid,
+.site-header--solid {
+  background: var(--red);
+  background-image: none;
+  color: #fff;
+  border-bottom-color: transparent;
+}
+.site-header.is-solid .logo__img--red,
+.site-header--solid .logo__img--red { opacity: 0; }
+.site-header.is-solid .logo__img--white,
+.site-header--solid .logo__img--white { opacity: 1; }
+
+@media (max-width: 860px) {
+  .site-header,
+  .site-header.is-solid {
+    background: var(--red);
+    background-image: none;
+    color: #fff;
+    border-bottom-color: transparent;
+  }
+  .site-header .logo__img--red,
+  .site-header:not(.is-solid):not(.site-header--solid) .logo__img--red { opacity: 0; }
+  .site-header .logo__img--white,
+  .site-header:not(.is-solid):not(.site-header--solid) .logo__img--white { opacity: 1; }
+}
