@@ -1609,7 +1609,7 @@ body.hero-in .hero__title .line > span { transform: none; }
 
 .work-hero .ph > img { object-position: 50% 22%; }
 
-/* ---------- Recognition: blurred still under a white haze ---------- */
+/* ---------- Recognition: blurred still under a dark haze ---------- */
 
 .press--photo { background: var(--bg); overflow: hidden; }
 
@@ -1622,17 +1622,33 @@ body.hero-in .hero__title .line > span { transform: none; }
   pointer-events: none;
 }
 
+.press--photo { background: #111; }
+
 .press--photo::after {
   content: "";
   position: absolute;
   inset: 0;
-  background: rgba(247, 245, 241, 0.6);
+  background: rgba(10, 9, 9, 0.68);
   pointer-events: none;
 }
 
 .press--photo > * { position: relative; z-index: 1; }
 .press--photo .press__flower { display: none; }
-.press--photo .quotes__big { color: var(--ink); }
+
+/* white text on the dark blurred still */
+.press--photo,
+.press--photo .section__script,
+.press--photo .section__aside,
+.press--photo .laurel,
+.press--photo .quotes__big,
+.press--photo .press__tagline { color: #fff; }
+.press--photo .laurels,
+.press--photo .laurel + .laurel,
+.press--photo .quote { border-color: rgba(255, 255, 255, 0.22); }
+
+/* list beside "Authentic, heartfelt stories." */
+.press--photo .quote p { color: #fff; }
+.press--photo .quote cite { color: rgba(255, 255, 255, 0.6); }
 
 /* ---------- Paper grain across the light backgrounds ---------- */
 
