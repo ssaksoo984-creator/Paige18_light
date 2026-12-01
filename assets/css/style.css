@@ -20,7 +20,7 @@
   --f-head: "Montserrat", "Gotham", "Helvetica Neue", Arial, sans-serif;
   --f-script: "Mrs Saint Delafield", "Brush Script MT", cursive;
 
-  --gutter: clamp(16px, 3vw, 40px);
+  --gutter: clamp(20px, 5vw, 80px);
   --header-h: 72px;
   --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
 }
@@ -488,7 +488,7 @@ body.menu-open .menu-btn__icon span:last-child { top: 9px; transform: rotate(-45
   grid-template-columns: 1fr 1fr;
   align-items: end;
   gap: 24px;
-  padding: clamp(64px, 9vw, 128px) var(--gutter) clamp(28px, 4vw, 48px);
+  padding: clamp(96px, 13vw, 192px) var(--gutter) clamp(40px, 6vw, 72px);
 }
 
 .section__index {
@@ -588,7 +588,7 @@ body.menu-open .menu-btn__icon span:last-child { top: 9px; transform: rotate(-45
   align-items: end;
   flex-wrap: wrap;
   gap: 24px;
-  padding: clamp(64px, 9vw, 128px) var(--gutter) 28px;
+  padding: clamp(96px, 13vw, 192px) var(--gutter) 40px;
 }
 
 .works__title {
@@ -771,7 +771,7 @@ body.menu-open .menu-btn__icon span:last-child { top: 9px; transform: rotate(-45
   display: grid;
   grid-template-columns: 1.1fr 1fr;
   gap: clamp(32px, 6vw, 96px);
-  padding: clamp(48px, 7vw, 96px) var(--gutter) clamp(64px, 9vw, 128px);
+  padding: clamp(72px, 10vw, 144px) var(--gutter) clamp(96px, 13vw, 192px);
 }
 
 .quotes__big {
@@ -1751,30 +1751,68 @@ h1, h2, h3,
 .page-hero--compact + .section .works__head { padding-top: clamp(24px, 3vw, 40px); }
 .page-hero--compact + .contact { margin-top: clamp(24px, 3vw, 40px); border-top: 1px solid var(--line); }
 
-/* ---------- Red header bar: white logo and white menu button ---------- */
+/* ---------- Menu button: red box, white label ---------- */
 
-.site-header.is-solid,
-.site-header--solid {
+.menu-btn,
+.site-header .menu-btn,
+.site-header.is-solid .menu-btn,
+.site-header--solid .menu-btn {
+  height: 40px;
+  padding: 0 14px 0 16px;
   background: var(--red);
-  background-image: none;
   color: #fff;
-  border-bottom-color: transparent;
 }
-.site-header.is-solid .logo__img--red,
-.site-header--solid .logo__img--red { opacity: 0; }
-.site-header.is-solid .logo__img--white,
-.site-header--solid .logo__img--white { opacity: 1; }
+.menu-btn:hover { background: var(--red-deep); }
+body.menu-open .menu-btn { background: transparent; }
 
-@media (max-width: 860px) {
-  .site-header,
-  .site-header.is-solid {
-    background: var(--red);
-    background-image: none;
-    color: #fff;
-    border-bottom-color: transparent;
-  }
-  .site-header .logo__img--red,
-  .site-header:not(.is-solid):not(.site-header--solid) .logo__img--red { opacity: 0; }
-  .site-header .logo__img--white,
-  .site-header:not(.is-solid):not(.site-header--solid) .logo__img--white { opacity: 1; }
+/* ---------- Breathing room: no vertical rules, thin section dividers only ---------- */
+
+.about__cell,
+.work,
+.person,
+.footer__col,
+.laurel + .laurel,
+.inquiry-tab + .inquiry-tab,
+.form__row .field + .field,
+.split > * + *,
+.work-detail > * + *,
+.founder__body,
+.value + .value,
+.pager a + a,
+.laurels--six .laurel { border-left: 0 !important; border-right: 0 !important; }
+
+.work { border-bottom: 0; }
+.press--photo .laurels { border-color: rgba(255, 255, 255, 0.16); }
+
+/* cards and cells sit inside the side gutter with real gaps */
+.about__grid,
+.works__grid,
+.people__grid,
+.footer__grid,
+.founder__grid,
+.laurels {
+  margin-left: var(--gutter);
+  margin-right: var(--gutter);
+  column-gap: clamp(16px, 2.2vw, 36px);
 }
+.works__grid { row-gap: clamp(32px, 4vw, 56px); padding-top: clamp(24px, 3vw, 40px); }
+.work { padding-left: 0; padding-right: 0; }
+.work__hover { inset: 14px 0 auto 0; }
+.about__cell { padding-left: 0; padding-right: 0; }
+.about__cell--red { padding-left: 18px; padding-right: 18px; }
+.about__foot,
+.footer__col,
+.footer__bar { padding-left: var(--gutter); padding-right: var(--gutter); }
+.footer__grid .footer__col { padding-left: 0; padding-right: 0; }
+.founder__img { margin: 0; }
+.founder__body { padding-left: 0; padding-right: 0; }
+
+/* thinner section dividers */
+.section,
+.works__grid,
+.about__grid,
+.laurels,
+.page-hero,
+.site-footer,
+.footer__grid,
+.footer__bar { border-width: 0.5px; }
