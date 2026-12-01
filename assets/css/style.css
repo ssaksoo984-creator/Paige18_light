@@ -1816,3 +1816,17 @@ body.menu-open .menu-btn { background: transparent; }
 .site-footer,
 .footer__grid,
 .footer__bar { border-width: 0.5px; }
+
+/* Phones: menu button is a square as tall as the header, flush to the right edge */
+@media (max-width: 860px) {
+  .menu-btn,
+  .site-header .menu-btn,
+  .site-header.is-solid .menu-btn,
+  .site-header--solid .menu-btn {
+    width: var(--header-h);
+    height: var(--header-h);
+    padding: 0;
+    margin-right: calc(-1 * var(--gutter));
+    justify-content: center;
+  }
+}
