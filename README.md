@@ -16,7 +16,7 @@ No build step — open `index.html` or serve the folder (`python3 -m http.server
 - **Contact image**: replace `assets/img/contact.jpg`.
 - **Logo**: official brand kit files in `assets/img/logo/brand/` (clean horizontal logo black/white in the header, textured primary white in the menu and red in the footer, white wordmark in the contact block, black icon as favicon). Use the supplied files only, never recolour or retype.
 - **Project images**: posters live in `assets/img/works/<id>.jpg` (SongBird, The Mirror, Morrow from the official posters; Footprints still a placeholder), a wide still can be set as `still` in `data.js`, and Rhonda's portrait is `assets/img/rhonda-dent.jpg`.
-- Company, project and founder copy comes from paige18productions.ca (Home and About); credits and awards from the official posters. The contact email is a placeholder.
+- Company, project and founder copy comes from paige18productions.ca (Home and About); credits and awards from the official posters. Contact email: paige18productions@gmail.com.
 
 ## Design tokens (`assets/css/style.css`)
 - Brand colours: Poppy Red `#C72629`, Ink `#111111`, Paper `#F7F5F1` (from the 2026 brand guide)
