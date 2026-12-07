@@ -408,12 +408,22 @@
 
       button.disabled = true;
       status.textContent = "Sending…";
-      fetch("https://formsubmit.co/ajax/" + encodeURIComponent(to), {
+      // Formspree when a form ID is set (data-formspree), FormSubmit otherwise
+      var formspree = form.getAttribute("data-formspree");
+      var endpoint = formspree
+        ? "https://formspree.io/f/" + encodeURIComponent(formspree)
+        : "https://formsubmit.co/ajax/" + encodeURIComponent(to);
+      if (formspree) { data._replyto = data.email; }
+      fetch(endpoint, {
         method: "POST",
         headers: { "Content-Type": "application/json", Accept: "application/json" },
         body: JSON.stringify(data)
       })
-        .then(function (r) { return r.json().then(function (j) { if (!r.ok || String(j.success) === "false") throw new Error(j.message); }); })
+        .then(function (r) {
+          return r.json().catch(function () { return {}; }).then(function (j) {
+            if (!r.ok || String(j.success) === "false" || j.errors) throw new Error(j.message || "send failed");
+          });
+        })
         .then(function () {
           status.textContent = "Thank you — your message has been sent. We'll be in touch soon.";
           form.reset();
